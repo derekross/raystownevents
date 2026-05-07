@@ -1,0 +1,11 @@
+[Unit]
+Description=Raystown Events to Nostr cross-poster
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projects/raystownevents
+ExecStart=%h/Projects/raystownevents/.venv/bin/python raystownbot.py sync
+StandardOutput=journal
+StandardError=journal
